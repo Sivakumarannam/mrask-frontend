@@ -67,7 +67,14 @@ export function WeatherDemo() {
         <Button label="Get weather" onPress={() => load(city)} />
       </View>
 
-      {loading ? <WeatherSkeletonCard /> : null}
+      {loading ? (
+        <>
+          <WeatherSkeletonCard />
+          <Text style={{ color: t.muted, fontSize: 13, marginTop: 10 }}>
+            The first lookup can take up to a minute while the free server wakes up.
+          </Text>
+        </>
+      ) : null}
 
       {error ? <Text style={{ color: '#EF4444', fontSize: 15, lineHeight: 22 }}>{error}</Text> : null}
 

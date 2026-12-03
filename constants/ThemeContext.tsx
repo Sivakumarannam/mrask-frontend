@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 // ─── Palettes ──────────────────────────────────────────────────────────────
-export const gradient = ['#149DDD', '#37B3ED', '#0EA5E9'] as const;
+export const gradient = ['#C6F432', '#B4E21F', '#8FBF0F'] as const;
 
 export type Theme = {
   bg: string;
@@ -36,68 +36,77 @@ export type Theme = {
   primaryBtnBorder: string;
 };
 
+const LIME = '#C6F432';
+
 const darkPalette: Theme = {
-  bg: '#05070A',
-  card: '#0D1116',
-  cardAlt: '#121920',
-  text: '#F5F7FA',
-  muted: '#AAB7C4',
-  border: '#1D2731',
-  accent: '#7DB9FF',
-  accent2: '#9CC9FF',
-  accent3: '#D9E9FF',
-  chip: '#101922',
-  chipText: '#ECF5FF',
-  glow: 'rgba(125, 185, 255, 0.08)',
-  glow2: 'rgba(125, 185, 255, 0.05)',
-  sidebar: '#050A0F',
+  bg: '#0A0A0A',
+  card: '#111111',
+  cardAlt: '#151515',
+  text: '#F4F4F0',
+  muted: '#9A9A94',
+  border: '#232323',
+  accent: LIME,
+  accent2: '#D7FA6A',
+  accent3: '#EBFFA8',
+  chip: '#161616',
+  chipText: '#E6E6E0',
+  glow: 'rgba(198, 244, 50, 0.10)',
+  glow2: 'rgba(198, 244, 50, 0.05)',
+  sidebar: '#0A0A0A',
   sidebarBorder: 'rgba(255,255,255,0.08)',
   iconBg: 'rgba(255,255,255,0.04)',
-  iconBorder: 'rgba(255,255,255,0.1)',
-  iconText: '#F1F5F9',
-  navActive: 'rgba(125,185,255,0.10)',
-  navActiveText: '#A9D2FF',
-  navText: '#E4E9F0',
-  inputBg: '#0C131A',
-  inputBorder: 'rgba(255, 255, 255, 0.12)',
-  tabContentBg: '#0B0F13',
-  avatarBg: '#101922',
-  avatarBorder: 'rgba(255, 255, 255, 0.14)',
-  primaryBtnBg: ['#101922', '#1B2633'],
-  primaryBtnText: '#D9E9FF',
-  primaryBtnBorder: '#2B3A4B',
+  iconBorder: 'rgba(255,255,255,0.12)',
+  iconText: '#F4F4F0',
+  navActive: 'rgba(198,244,50,0.10)',
+  navActiveText: LIME,
+  navText: '#D8D8D2',
+  inputBg: '#0F0F0F',
+  inputBorder: 'rgba(255, 255, 255, 0.14)',
+  tabContentBg: '#0A0A0A',
+  avatarBg: '#161616',
+  avatarBorder: 'rgba(255, 255, 255, 0.16)',
+  primaryBtnBg: [LIME, '#B4E21F'],
+  primaryBtnText: '#0A0A0A',
+  primaryBtnBorder: LIME,
 };
 
 const lightPalette: Theme = {
-  bg: '#F3F6FA',
+  bg: '#F6F6F1',
   card: '#FFFFFF',
-  cardAlt: '#F8FAFC',
-  text: '#0F172A',
-  muted: '#5A6A7E',
-  border: '#DCE4EE',
-  accent: '#1870C8',
-  accent2: '#2563EB',
-  accent3: '#1E3A8A',
-  chip: '#E8F0FB',
-  chipText: '#1859A3',
-  glow: 'rgba(24, 112, 200, 0.08)',
-  glow2: 'rgba(24, 112, 200, 0.04)',
+  cardAlt: '#F1F1EA',
+  text: '#0A0A0A',
+  muted: '#5E5E58',
+  border: '#DDDDD3',
+  accent: '#4D7C0F',
+  accent2: '#65A30D',
+  accent3: '#365314',
+  chip: '#ECEFE2',
+  chipText: '#2F4A0A',
+  glow: 'rgba(132, 204, 22, 0.14)',
+  glow2: 'rgba(132, 204, 22, 0.07)',
   sidebar: '#FFFFFF',
   sidebarBorder: 'rgba(0, 0, 0, 0.08)',
   iconBg: 'rgba(0, 0, 0, 0.04)',
-  iconBorder: 'rgba(0, 0, 0, 0.1)',
-  iconText: '#1E293B',
-  navActive: 'rgba(24, 112, 200, 0.10)',
-  navActiveText: '#1870C8',
-  navText: '#334155',
-  inputBg: '#F8FAFC',
-  inputBorder: '#CBD5E1',
-  tabContentBg: '#F3F6FA',
-  avatarBg: '#E2E8F0',
-  avatarBorder: 'rgba(0, 0, 0, 0.10)',
-  primaryBtnBg: ['#1D4ED8', '#2563EB'],
-  primaryBtnText: '#FFFFFF',
-  primaryBtnBorder: '#1D4ED8',
+  iconBorder: 'rgba(0, 0, 0, 0.12)',
+  iconText: '#1A1A1A',
+  navActive: 'rgba(77, 124, 15, 0.12)',
+  navActiveText: '#4D7C0F',
+  navText: '#333330',
+  inputBg: '#FAFAF5',
+  inputBorder: '#CFCFC4',
+  tabContentBg: '#F6F6F1',
+  avatarBg: '#E5E5DC',
+  avatarBorder: 'rgba(0, 0, 0, 0.12)',
+  primaryBtnBg: [LIME, '#B4E21F'],
+  primaryBtnText: '#0A0A0A',
+  primaryBtnBorder: '#9BC91A',
+};
+
+/** Display / body / mono font stacks (Google Fonts are loaded in app/+html.tsx on web). */
+export const fonts = {
+  display: Platform.OS === 'web' ? "'Unbounded', 'Arial Black', sans-serif" : undefined,
+  body: Platform.OS === 'web' ? "'Inter', system-ui, sans-serif" : undefined,
+  mono: Platform.OS === 'web' ? "'JetBrains Mono', 'Space Mono', monospace" : 'SpaceMono',
 };
 
 export type ThemeMode = 'dark' | 'light' | 'system';

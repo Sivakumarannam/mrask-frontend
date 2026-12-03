@@ -1,43 +1,46 @@
-import { Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Text, View, useWindowDimensions } from 'react-native';
 
-import { Card, Heading, Screen } from '@/components/ui';
-import { useTheme } from '@/constants/theme';
-
-const services = [
-  {
-    title: 'Front-end development',
-    body: 'I craft high-performance interfaces that feel modern, responsive, and conversion-focused.',
-  },
-  {
-    title: 'Web design',
-    body: 'I design fast, clean, user-friendly experiences tailored to product goals and audience behavior.',
-  },
-  {
-    title: 'UX design',
-    body: 'I think through product experience, clarity, flow, and usability to support better decisions.',
-  },
-  {
-    title: 'Maintenance',
-    body: 'I help maintain and improve existing products, fix issues, and ship incremental product upgrades.',
-  },
-  {
-    title: 'Time management',
-    body: 'I organize work efficiently and keep projects moving with a clear delivery mindset.',
-  },
-];
+import { GlassButton, GlassCard, GlassPage, PageHeader } from '@/components/glass';
+import { fonts, useTheme } from '@/constants/theme';
+import { services } from '@/data/services';
 
 export default function Services() {
   const t = useTheme();
+  const router = useRouter();
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
 
   return (
-    <Screen>
-      <Heading sub="The kinds of product and engineering work I can help deliver.">Services</Heading>
-      {services.map((service) => (
-        <Card key={service.title}>
-          <Text style={{ color: t.text, fontWeight: '800', fontSize: 20, marginBottom: 8 }}>{service.title}</Text>
-          <Text style={{ color: t.muted, fontSize: 15, lineHeight: 24 }}>{service.body}</Text>
-        </Card>
-      ))}
-    </Screen>
+    <GlassPage>
+      <PageHeader
+        eyebrow="Services"
+        title="How I can help"
+        sub="The kinds of engineering work I take on, from backend APIs to automation, cloud delivery and AI features."
+      />
+
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+        {services.map((s) => (
+          <GlassCard key={s.n} padding={wide ? 30 : 22} style={{ flexGrow: 1, flexBasis: wide ? '47%' : '100%' }}>
+            <Text style={{ color: t.accent, fontSize: 13, fontFamily: fonts.body }}>{s.n}</Text>
+            <Text style={{ color: t.text, fontSize: 22, fontWeight: '600', marginTop: 28, fontFamily: fonts.display }}>{s.title}</Text>
+            <Text style={{ color: t.muted, fontSize: 15, lineHeight: 24, marginTop: 10, fontFamily: fonts.body }}>{s.body}</Text>
+            <View style={{ marginTop: 18, gap: 8 }}>
+              {s.points.map((p) => (
+                <View key={p} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                  <Text style={{ color: t.accent, fontSize: 14, lineHeight: 22 }}>✓</Text>
+                  <Text style={{ color: t.text, fontSize: 14, lineHeight: 22, flex: 1, fontFamily: fonts.body }}>{p}</Text>
+                </View>
+              ))}
+            </View>
+          </GlassCard>
+        ))}
+      </View>
+
+      <View style={{ marginTop: 40, marginBottom: 32, flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <GlassButton primary label="Start a conversation" onPress={() => router.push('/contact' as never)} />
+        <GlassButton label="View my work" onPress={() => router.push('/projects' as never)} />
+      </View>
+    </GlassPage>
   );
 }
