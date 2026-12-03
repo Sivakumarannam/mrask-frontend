@@ -5,6 +5,21 @@ export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:800
   ''
 );
 
+let warmedUp = false;
+
+/**
+ * Wakes the backend. Free Render instances sleep after ~15 minutes without traffic and take up to a minute to
+ * start again, so we ping a cheap endpoint as soon as the site opens; by the time someone reaches a demo it is up.
+ */
+export function warmUpApi() {
+  if (warmedUp) return;
+  warmedUp = true;
+  fetch(API_URL + '/api/health/', { cache: 'no-store' }).catch(() => {});
+}
+
+/** Cold-start friendly timeout for calls that must survive a sleeping free-tier server. */
+export const COLD_START_TIMEOUT_MS = 60000;
+
 async function request<T>(path: string, init?: RequestInit, timeoutMs = 8000): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -111,7 +126,7 @@ export type Weather = {
 };
 
 export function getWeather(city: string) {
-  return request<Weather>('/api/weather/?city=' + encodeURIComponent(city));
+  return request<Weather>('/api/weather/?city=' + encodeURIComponent(city), undefined, COLD_START_TIMEOUT_MS);
 }
 
 export function sendMessage(payload: { name: string; email: string; message: string; website?: string }) {
@@ -156,14 +171,15 @@ export async function streamRagQuestion(
   file: File | Blob,
   question: string,
   onToken: (token: string) => void,
-  onContext?: (chunks: string[]) => void
+  onContext?: (chunks: string[]) => void,
+  timeoutMs = 3800
 ): Promise<void> {
   const form = new FormData();
   form.append('question', question);
   form.append('file', file);
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3800);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const res = await fetch(API_URL + '/api/rag/stream/', {

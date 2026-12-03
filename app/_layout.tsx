@@ -20,6 +20,7 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 import { ThemeProvider as AppThemeProvider, useThemeContext } from '@/constants/theme';
+import { warmUpApi } from '@/lib/api';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -30,6 +31,10 @@ export default function RootLayout() {
   useEffect(() => {
     if (error) throw error;
   }, [error]);
+
+  useEffect(() => {
+    warmUpApi();
+  }, []);
 
   useEffect(() => {
     if (loaded) {

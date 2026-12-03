@@ -61,7 +61,13 @@ export default function Root({ children }: { children: ReactNode }) {
           content="Siva Kumar Annam, Mr.A.S.K, Full-Stack Developer, Python Developer, Django Engineer, React Native, Expo, RAG Chatbot, AI Engineer, FAISS, Ollama, Portfolio"
         />
         <meta name="author" content="Siva Kumar Annam" />
-        <meta name="theme-color" content="#0B0F19" />
+        <meta name="theme-color" content="#0A0A0A" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Unbounded:wght@500;600;700&display=swap"
+        />
 
         {/* OpenGraph / Facebook / LinkedIn / WhatsApp */}
         <meta property="og:type" content="website" />
@@ -124,11 +130,15 @@ export default function Root({ children }: { children: ReactNode }) {
 }
 
 const responsiveBackground = `
+[data-zoomimg] { transition: transform 450ms ease-out; will-change: transform; }
+[data-zoom]:hover [data-zoomimg] { transform: scale(1.1); }
+[data-zoomhint] { transition: opacity 200ms ease; }
+[data-zoom]:hover [data-zoomhint] { opacity: 1 !important; }
 body {
-  background-color: #0b0f19;
+  background-color: #0a0a0a;
 }
 @media (prefers-color-scheme: light) {
   body {
-    background-color: #f8fafc;
+    background-color: #f6f6f1;
   }
 }`;

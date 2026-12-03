@@ -5,7 +5,7 @@ import { Animated, Platform, Pressable, ScrollView, Text, View } from 'react-nat
 import type { TextStyle } from 'react-native';
 
 import { profile } from '@/data/profile';
-import { gradient, useTheme } from '@/constants/theme';
+import { fonts, gradient, useTheme } from '@/constants/theme';
 
 /** Page wrapper: themed background, soft glow shapes, centred content column. */
 export function Screen({ children }: { children: ReactNode }) {
@@ -17,12 +17,16 @@ export function Screen({ children }: { children: ReactNode }) {
       <View
         style={{
           position: 'absolute',
-          top: -120,
-          right: -80,
-          width: 260,
-          height: 260,
-          borderRadius: 130,
-          backgroundColor: t.glow,
+          top: -160,
+          right: -120,
+          width: 520,
+          height: 520,
+          borderRadius: 260,
+          backgroundColor: Platform.OS === 'web' ? 'transparent' : t.glow2,
+          // Soft radial falloff on web instead of a hard-edged disc.
+          ...(Platform.OS === 'web'
+            ? ({ backgroundImage: 'radial-gradient(circle, rgba(198,244,50,0.14) 0%, rgba(198,244,50,0) 65%)' } as object)
+            : {}),
           pointerEvents: 'none',
         }}
       />
@@ -34,7 +38,7 @@ export function Screen({ children }: { children: ReactNode }) {
           paddingBottom: 28,
         }}
         showsVerticalScrollIndicator={false}>
-        <View style={{ width: '100%', maxWidth: 1040 }}>
+        <View style={{ width: '100%', maxWidth: 1180 }}>
           {children}
           <View style={{ alignItems: 'center', paddingVertical: 22, marginTop: 8 }}>
             <Text style={{ color: t.muted, fontSize: 12, letterSpacing: 0.5, fontWeight: '700' }}>
@@ -102,18 +106,24 @@ export function Typewriter({ words, style }: { words: string[]; style?: TextStyl
 export function Heading({ children, sub }: { children: ReactNode; sub?: string }) {
   const t = useTheme();
   return (
-    <View style={{ marginTop: 34, marginBottom: 16 }}>
-      <Text style={{ color: t.text, fontSize: 28, fontWeight: '800', letterSpacing: -0.7 }}>{children}</Text>
-      <View
+    <View style={{ marginTop: 44, marginBottom: 18 }}>
+      <Text style={{ color: t.accent, fontSize: 12, fontFamily: fonts.mono, letterSpacing: 1.2, marginBottom: 10 }}>
+        {'// SECTION'}
+      </Text>
+      <Text
         style={{
-          width: 52,
-          height: 2,
-          borderRadius: 999,
-          marginTop: 10,
-          backgroundColor: '#8AA9D8',
-        }}
-      />
-      {sub ? <Text style={{ color: t.muted, fontSize: 15, marginTop: 10, lineHeight: 22 }}>{sub}</Text> : null}
+          color: t.text,
+          fontSize: 30,
+          fontWeight: '800',
+          letterSpacing: -0.5,
+          textTransform: 'uppercase',
+          fontFamily: fonts.display,
+        }}>
+        {children}
+      </Text>
+      {sub ? (
+        <Text style={{ color: t.muted, fontSize: 15, marginTop: 10, lineHeight: 22, fontFamily: fonts.body }}>{sub}</Text>
+      ) : null}
     </View>
   );
 }
@@ -126,11 +136,11 @@ export function Chip({ label, onPress }: { label: string; onPress?: () => void }
         backgroundColor: t.chip,
         paddingHorizontal: 12,
         paddingVertical: 6,
-        borderRadius: 999,
+        borderRadius: 4,
         borderWidth: 1,
         borderColor: t.border,
       }}>
-      <Text style={{ color: t.chipText, fontSize: 13, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: t.chipText, fontSize: 12, fontWeight: '500', fontFamily: fonts.body }}>{label}</Text>
     </View>
   );
 
@@ -160,7 +170,7 @@ export function Button({
       <Pressable
         onPress={onPress}
         style={({ pressed }) => ({
-          borderRadius: 12,
+          borderRadius: 4,
           overflow: 'hidden',
           opacity: pressed ? 0.84 : 1,
         })}>
@@ -170,12 +180,12 @@ export function Button({
           end={{ x: 1, y: 1 }}
           style={{
             paddingHorizontal: 18,
-            paddingVertical: 11,
-            borderRadius: 12,
+            paddingVertical: 12,
+            borderRadius: 4,
             borderWidth: 1,
             borderColor: t.primaryBtnBorder,
           }}>
-          <Text style={{ color: t.primaryBtnText, fontWeight: '800', fontSize: 14, letterSpacing: 0.1 }}>{label}</Text>
+          <Text style={{ color: t.primaryBtnText, fontWeight: '600', fontSize: 14, fontFamily: fonts.body }}>{label}</Text>
         </LinearGradient>
       </Pressable>
     );
@@ -188,11 +198,11 @@ export function Button({
         borderWidth: 1,
         backgroundColor: t.card,
         paddingHorizontal: 18,
-        paddingVertical: 10,
-        borderRadius: 12,
+        paddingVertical: 11,
+        borderRadius: 4,
         opacity: pressed ? 0.7 : 1,
       })}>
-      <Text style={{ color: t.text, fontWeight: '700', fontSize: 14 }}>{label}</Text>
+      <Text style={{ color: t.text, fontWeight: '500', fontSize: 14, fontFamily: fonts.body }}>{label}</Text>
     </Pressable>
   );
 }
@@ -203,9 +213,9 @@ export function Card({ children, accent = false }: { children: ReactNode; accent
     <View
       style={{
         backgroundColor: t.card,
-        borderColor: accent ? 'rgba(125, 185, 255, 0.22)' : t.border,
+        borderColor: accent ? t.border : t.border,
         borderWidth: 1,
-        borderRadius: 20,
+        borderRadius: 8,
         padding: 20,
         paddingTop: accent ? 22 : 20,
         marginBottom: 16,
@@ -219,7 +229,7 @@ export function Card({ children, accent = false }: { children: ReactNode; accent
       }}>
       {accent ? (
         <LinearGradient
-          colors={['#38BDF8', '#818CF8', '#1D2731']}
+          colors={[t.accent, 'rgba(198,244,50,0.25)', 'rgba(198,244,50,0)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3 }}
@@ -238,19 +248,13 @@ export function Stat({ value, label }: { value: string; label: string }) {
         flexGrow: 1,
         minWidth: 142,
         backgroundColor: t.card,
-        borderColor: 'rgba(125, 185, 255, 0.14)',
+        borderColor: t.border,
         borderWidth: 1,
-        borderRadius: 18,
+        borderRadius: 8,
         padding: 18,
-        shadowColor: '#149DDD',
-        shadowOpacity: 0.08,
-        shadowRadius: 14,
-        shadowOffset: { width: 0, height: 6 },
-        // @ts-ignore
-        backdropFilter: Platform.OS === 'web' ? 'blur(10px)' : undefined,
       }}>
-      <Text style={{ color: t.accent, fontSize: 28, fontWeight: '800', letterSpacing: -0.5 }}>{value}</Text>
-      <Text style={{ color: t.muted, fontSize: 13, marginTop: 4, lineHeight: 18, fontWeight: '600' }}>{label}</Text>
+      <Text style={{ color: t.text, fontSize: 30, fontWeight: '600', letterSpacing: -0.5, fontFamily: fonts.display }}>{value}</Text>
+      <Text style={{ color: t.muted, fontSize: 13, marginTop: 6, lineHeight: 18, fontFamily: fonts.body }}>{label}</Text>
     </View>
   );
 }
